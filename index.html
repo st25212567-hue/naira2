@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Naira ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{background:linear-gradient(135deg,#ff9a9e,#fad0c4);overflow:hidden}
+    .page{height:100vh;width:100%;display:none;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;flex-direction:column;animation:fadeIn 1s ease}
+    .active{display:flex}
+    h1{font-family:'Great Vibes',cursive;font-size:58px;animation:slideDown 1s ease}
+    h2{margin-top:10px;font-weight:300}
+    .card{background:rgba(255,255,255,0.15);padding:30px;border-radius:25px;backdrop-filter:blur(10px);box-shadow:0 8px 32px rgba(0,0,0,0.2);margin-top:20px;max-width:600px;animation:slideUp 1s ease}
+    p{margin:15px 0;line-height:1.6}
+    .btn{padding:12px 25px;border:none;border-radius:30px;margin-top:20px;font-size:16px;cursor:pointer;transition:0.3s;background:#ff4b5c;color:#fff}
+    .btn:hover{transform:scale(1.1)}
+    .btns{margin-top:20px}
+    .yes{background:#ff4b5c;color:#fff}
+    .no{background:#fff;color:#ff4b5c}
+    button{padding:12px 25px;border:none;border-radius:30px;margin:10px;font-size:16px;cursor:pointer;transition:0.3s}
+    button:hover{transform:scale(1.1)}
+    #noBtn{position:relative}
+    .footer{position:absolute;bottom:20px;font-size:12px}
+
+    .heart{position:absolute;width:20px;height:20px;background:#fff;transform:rotate(45deg);animation:float 6s infinite ease-in}
+    .heart:before,.heart:after{content:"";width:20px;height:20px;background:#fff;border-radius:50%;position:absolute}
+    .heart:before{top:-10px;left:0}
+    .heart:after{left:-10px;top:0}
+
+    @keyframes float{0%{transform:translateY(100vh) rotate(45deg);opacity:1}100%{transform:translateY(-10vh) rotate(45deg);opacity:0}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes slideDown{from{transform:translateY(-50px);opacity:0}to{transform:translateY(0);opacity:1}}
+  </style>
+</head>
+<body>
+
+<div class="heart" style="left:10%"></div>
+<div class="heart" style="left:30%;animation-delay:2s"></div>
+<div class="heart" style="left:50%;animation-delay:4s"></div>
+<div class="heart" style="left:70%;animation-delay:1s"></div>
+<div class="heart" style="left:90%;animation-delay:3s"></div>
+
+  <!-- Page 1 -->
+  <div class="page active" id="p1">
+    <h1>Hey Naira 💖</h1>
+    <div class="card">
+      <p>This is not just a webpage...</p>
+      <p>This is our story, which started with a simple friendship.</p>
+      <button class="btn" onclick="next(2)">Next ➜</button>
+    </div>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="p2">
+    <h1>Our Friendship 🤝</h1>
+    <div class="card">
+      <p>You are 17 and I am 22...</p>
+      <p>But honestly, not even for a single day I felt that I am elder than you.</p>
+      <p>It always felt like we were on the same wavelength from the very beginning.</p>
+      <button class="btn" onclick="next(3)">Next ➜</button>
+    </div>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="p3">
+    <h1>That Connection ✨</h1>
+    <div class="card">
+      <p>The way we connected was so fast...</p>
+      <p>Like within a day, it felt like we had known each other for years.</p>
+      <p>Our conversations never felt new, they felt familiar.</p>
+      <button class="btn" onclick="next(4)">Next ➜</button>
+    </div>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page" id="p4">
+    <h1>What You Mean To Me 🌸</h1>
+    <div class="card">
+      <p>You became someone I started caring for without even realizing.</p>
+      <p>Your presence made my normal days special.</p>
+      <p>Your smile became my favourite notification.</p>
+      <button class="btn" onclick="next(5)">Next ➜</button>
+    </div>
+  </div>
+
+  <!-- Funny Page -->
+  <div class="page" id="p5">
+    <h1>Confession Time 😅</h1>
+    <div class="card">
+      <p>Okay but let me be honest...</p>
+      <p>Those lips of yours? Totally unfair. I genuinely forgot what I was saying the first time I noticed them.</p>
+      <p>And that tiny til near your collarbone... I swear my brain just stopped working for a moment 😂</p>
+      <p>From that day, I knew I was in trouble.</p>
+      <button class="btn" onclick="next(6)">Next ➜</button>
+    </div>
+  </div>
+
+  <!-- Final Page -->
+  <div class="page" id="p6">
+    <h1>I Have Something To Ask 💌</h1>
+    <div class="card">
+      <p>From the moment you came into my life, everything started feeling brighter.</p>
+      <p>I may not be perfect, but my feelings for you are real and pure.</p>
+      <h2>Will you be mine? ❤️</h2>
+      <div class="btns">
+        <button class="yes" onclick="yesClicked()">Yes 💘</button>
+        <button class="no" id="noBtn" onmouseover="moveNo()">No 😢</button>
+      </div>
+    </div>
+    <div class="footer">Made with love by Shubham 💫</div>
+  </div>
+
+<script>
+function next(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+function yesClicked(){
+  document.body.innerHTML = '<div class="page active"><h1>Yay! ❤️</h1><h2>You just made me the happiest person alive 💕</h2></div>';
+}
+function moveNo(){
+  var btn = document.getElementById('noBtn');
+  btn.style.position='absolute';
+  btn.style.top=Math.random()*window.innerHeight+'px';
+  btn.style.left=Math.random()*window.innerWidth+'px';
+}
+</script>
+
+</body>
+</html>
